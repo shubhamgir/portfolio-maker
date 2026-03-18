@@ -1,0 +1,57 @@
+# AI Developer Portfolio Engine
+
+## Goal Description
+Build an intelligent, evolving system that generates dynamic, AI-powered portfolio websites for software engineers based on their technical profiles (GitHub, LeetCode, Codeforces, LinkedIn, Resume) using Next.js (App Router), Node.js/Express, PostgreSQL, Redis, and OpenAI API.
+
+## User Review Required
+> [!IMPORTANT]
+> To fully implement the AI Analysis Engine and live API fetching, we will need:
+> 1. OpenAI API Key (for LLM generation)
+> 2. GitHub Personal Access Token (to avoid aggressive rate limiting)
+> 3. Optionally, PostgreSQL and Redis connection URIs (or we can use local Docker containers or SQLite/memory cache as fallbacks for development).
+> Please confirm if I should proceed with building the scaffolding and using mock data/local services, or if you will provide these credentials later.
+
+## Proposed Changes
+
+### Overall Architecture
+The project will be split into a frontend and a backend repository (or monorepo within this directory).
+- `frontend/`: Next.js App Router, Tailwind CSS, Shadcn UI (or custom CSS for premium design).
+- `backend/`: Node.js, Express, Prisma ORM, PostgreSQL, Redis.
+
+### Database Design (Prisma)
+- **User**: Stores basic info, linked accounts (GitHub, LeetCode, etc.).
+- **Portfolio**: Stores the generated AI JSON (Bio, Projects, Skills, AI Insights).
+- **Feedback**: Tracks user edits to the AI-generated content to improve prompts.
+
+### Backend Endpoints
+- `POST /api/generate`: Accepts user profiles, triggers data fetchers, runs AI analysis, caches result in Redis, saves to DB.
+- `GET /api/portfolio/:id`: Retrieves a cached or DB-stored portfolio.
+- `POST /api/feedback`: Records when a user modifies their AI-generated portfolio (Anti-fragile loop).
+
+### Frontend Pages
+- [app/page.tsx](file:///c:/Users/shubh/OneDrive/Documents/DevTrails%20hackathon%20project/frontend/src/app/page.tsx): Landing page with a stunning, modern form to collect URLs.
+- `app/p/[id]/page.tsx`: Dynamic Portfolio page.
+
+## Verification Plan
+### Automated Tests
+- Unit tests for the Data Fetching layer (mocking GitHub / Codeforces API responses).
+- Unit tests for the Prompt building logic.
+
+### Manual Verification
+1. Start local PostgreSQL and Redis servers (or use mock interfaces if unavailable).
+2. Run backend (`npm run dev` in `/backend`).
+3. Run frontend (`npm run dev` in `/frontend`).
+4. Enter test data (e.g., a dummy GitHub username) into the frontend.
+5. Verify that the backend successfully fetches data (or uses mock data), calls the OpenAI API (or a mock), and returns a complete, structured JSON portfolio.
+6. Verify the frontend beautifully renders the returned portfolio data.
+
+## Phase 5 Real Data Upgrades
+### Backend Enhancements
+- **GitHub Integration**: Call `https://api.github.com/users/{user}/repos` and user stats precisely to gather primary metrics.
+- **LeetCode Integration**: Query the public `https://leetcode.com/graphql` endpoint to fetch contest ratings and problem statistics without scraping.
+- **DB Link Pass-through**: Save LinkedIn, GitHub, LeetCode, Codeforces URLs on the `User` table and expose them via the `/api/portfolio/:id` response.
+
+### Frontend Enhancements
+- **next-themes Implementation**: Install `next-themes` and wrap the Next.js layout in a `ThemeProvider` configured for Tailwind (`class` mode). Build a `<ThemeToggle />` component that persists to `localStorage`.
+- **Social Buttons**: Add stunning buttons for all provided external links dynamically, ensuring they `target="_blank"`.
+- **Real Data Display**: Bind the LeetCode problems solved, codeforces rating, and github repos to actual React components instead of relying purely on AI-generated JSON.

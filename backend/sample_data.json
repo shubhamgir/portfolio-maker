@@ -1,0 +1,36 @@
+{
+  "sample_portfolio": {
+    "id": "mock-portfolio-123",
+    "userId": "mock-user-123",
+    "bio": "I am an innovative Software Engineer specializing in scalable web systems and competitive programming. With a track record of building performant applications, I thrive at the intersection of complex algorithms and beautiful user interfaces.",
+    "projects": [
+      {
+        "name": "Distributed Cache System",
+        "description": "Built a scalable distributed key-value store using Raft consensus.",
+        "techStack": ["Go", "gRPC", "Redis"]
+      },
+      {
+        "name": "AI Portfolio Engine",
+        "description": "An anti-fragile system that dynamically generates stunning portfolios for developers.",
+        "techStack": ["Next.js", "TypeScript", "OpenAI"]
+      }
+    ],
+    "skills": {
+      "languages": ["TypeScript", "Python", "Go", "C++"],
+      "frameworks": ["Next.js", "Express", "React", "PostgreSQL"],
+      "other": ["Docker", "Kubernetes", "AWS"]
+    },
+    "aiInsights": {
+      "strengths": ["System Design", "Graph Algorithms", "Backend Architecture"],
+      "weaknesses": ["Mobile Development (iOS/Android)"],
+      "usp": "Consistently models complex architectures while maintaining clean, maintainable code structures with a top 5% algorithmic problem-solving speed.",
+      "recruiterMessage": "This candidate brings a rare combination of distributed systems knowledge and robust problem-solving skills validated by top competitive programming ranks. Hire them if you need a builder who understands scale from day one."
+    },
+    "score": 92,
+    "user": {
+      "githubUsername": "demo_engineer",
+      "linkedinUrl": "https://linkedin.com/in/demo",
+      "codeforcesHandle": "tourist_wannabe"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String      @id @default(uuid())
+  githubUsername  String      @unique
+  linkedinUrl     String?
+  leetcodeHandle  String?
+  codeforcesHandle String?
+  
+  portfolios      Portfolio[]
+  feedbacks       Feedback[]
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Portfolio {
+  id              String      @id @default(uuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  resumeUrl       String?
+  
+  // AI Generated fields (JSON structured data stored as string in SQLite)
+  bio             String?
+  projects        String?
+  skills          String?
+  aiInsights      String?
+  score           Int?        @default(0)
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Feedback {
+  id              String      @id @default(uuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  originalContent String
+  editedContent   String
+  category        String      // e.g., 'bio', 'skills', 'projects'
+  
+  createdAt       DateTime    @default(now())
+}

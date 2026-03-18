@@ -1,0 +1,47 @@
+# AI Developer Portfolio Engine - Tasks
+
+## Phase 1: Project Setup and Architecture
+- [x] Initialize Next.js frontend application with Tailwind CSS in `frontend` folder.
+- [x] Initialize Express backend application in `backend` folder.
+- [x] Set up PostgreSQL and Redis instances (or use Docker compose/hosted services).
+- [x] Define PostgreSQL database schema using Prisma.
+- [x] Define the overarching project folder structure.
+
+## Phase 2: Backend Development (Data Fetching & AI Integration)
+- [x] Implement data fetching layer for GitHub API (Repositories, Commits, Languages).
+- [x] Implement data fetching layer for Codeforces API (Rating, Contest History).
+- [x] Create mock/fallback scraping logic for LeetCode and LinkedIn (anti-fragile).
+- [x] Integrate OpenAI API for the AI Analysis Engine.
+- [x] Create Prompts for: Bio generation, Project summaries, Skill categorization, USP, and Strengths/Weaknesses.
+- [x] Implement Redis caching for API responses to handle rate-limits and failures.
+- [x] Expose REST API endpoints (`/api/portfolio/generate`, `/api/portfolio/:id`, etc.).
+
+## Phase 3: Frontend Development (Dynamic Portfolio Generation)
+- [x] Build landing page/Input Form (accepts GitHub, LinkedIn, LeetCode, Codeforces URLs/usernames).
+- [x] Create modern, dynamic portfolio template components:
+  - [x] Hero section
+  - [x] About section (AI bio)
+  - [x] Projects (auto-filled, AI summarized)
+  - [x] Skills visualization
+  - [x] Competitive programming stats (Codeforces, LeetCode)
+- [x] Display AI Differentiation Features:
+  - [x] "AI Insights" (e.g., "Strong in Graph Algorithms")
+  - [x] Validated Portfolio Score (0-100)
+  - [x] Recruiter Mode ("Why hire this candidate?")
+- [x] Auto-update triggers on frontend (e.g. refresh data button).
+
+## Phase 4: Anti-fragility and Feedback Loop
+- [x] Track user edits on the generated portfolio.
+- [x] Implement API to capture portfolio engagement (clicks/views).
+- [x] Add backend logic to refine AI prompts based on captured edits/feedback.
+- [x] Generate sample test data (JSON) to allow testing without live tokens.
+- [x] Document Deployment instructions (Vercel for Frontend, Railway/Render for Backend).
+
+## Phase 5: Real Data & Production Upgrades
+- [ ] Upgrade GitHub Service to fetch Repositories, Stars, Languages used, and Contribution stats.
+- [ ] Verify Codeforces integration fetches actual Rating, Rank, and Recent contests natively.
+- [ ] Build LeetCode Integration using their public GraphQL API (Problems solved, rating, stats).
+- [ ] Update AI Engine and DB Schema to pass through real social profile links.
+- [ ] Frontend: Replace mock projects/skills with Real Data from GitHub and LeetCode.
+- [ ] Frontend: Add external profile link buttons ("View GitHub", "View LinkedIn", etc.) opening in new tabs.
+- [ ] Frontend: Implement Light/Dark Theme Switcher using Tailwind CSS dark mode and localStorage (`next-themes`).
